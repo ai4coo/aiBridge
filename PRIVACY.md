@@ -20,6 +20,13 @@ you or your computer to the author or to anyone else.**
 - **AI command-line tools you switch on.** Each tool in `cli-agents.json` is off until you turn it on. When one is on
   and a message reaches it, the bridge updates that tool's repository clones from your Gitea server and runs the tool
   on your computer with the request; what the tool sends to its own provider is set by that tool.
+- **AI apps you connect.** When you turn on the trusted Codex chat (Codex desktop app), the Gemini conversation
+  (Antigravity, `agy`) or Grok, the bridge passes the messages sent to that agent to the app on your computer; what
+  the app sends to its own provider is set by that app.
+- **A model server you set up.** When you fill in the **Local model** tab, requests for that agent go to the model
+  address you typed (for example a server on your own network), through the Codex CLI.
+- **Links you click.** The Donate link and the project link in Settings, About open in your browser; the bridge itself
+  sends nothing to them.
 
 Nothing else. The bridge makes no other network connections.
 
