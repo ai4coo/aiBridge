@@ -47,15 +47,15 @@ with the app window or, on Linux and Windows, with no window at all
 
 ## Download
 
-Download aiBridge from the [Releases page](https://github.com/ai4coo/aiBridge/releases). The current release, 0.3.22-beta, holds:
+Download aiBridge from the [Releases page](https://github.com/ai4coo/aiBridge/releases). The current release, 0.3.24-beta, holds:
 
 | File | For |
 |---|---|
-| `aiBridge-0.3.22-beta.dmg` | macOS (Apple Silicon, macOS 13 or later): open it and drag aiBridge into Applications (signed and notarized) |
-| `aibridge_0.3.22.beta_amd64.deb` | Debian and Ubuntu (x86_64): `sudo apt install ./aibridge_0.3.22.beta_amd64.deb` ([Linux setup](#linux-setup-from-start-to-finish)) |
-| `aibridge-0.3.22-beta-linux-x86_64.tar.gz` | Any Linux (x86_64): unpack it and run `install.sh` (no root needed) |
-| `aiBridge-Setup-0.3.22-beta-win-x64.msi` | Windows 10 (1809 or later) and 11 (x86_64): open it and follow the setup (installs for you only, no admin rights needed) ([Windows setup](#windows-setup-from-start-to-finish)) |
-| `aibridge-0.3.22-beta-windows-x86_64.zip` | Windows without the installer: unzip it and run `install.ps1` |
+| `aiBridge-0.3.24-beta.dmg` | macOS (Apple Silicon, macOS 13 or later): open it and drag aiBridge into Applications (signed and notarized) |
+| `aibridge_0.3.24.beta_amd64.deb` | Debian and Ubuntu (x86_64): `sudo apt install ./aibridge_0.3.24.beta_amd64.deb` ([Linux setup](#linux-setup-from-start-to-finish)) |
+| `aibridge-0.3.24-beta-linux-x86_64.tar.gz` | Any Linux (x86_64): unpack it and run `install.sh` (no root needed) |
+| `aiBridge-Setup-0.3.24-beta-win-x64.msi` | Windows 10 (1809 or later) and 11 (x86_64): open it and follow the setup (installs for you only, no admin rights needed) ([Windows setup](#windows-setup-from-start-to-finish)) |
+| `aibridge-0.3.24-beta-windows-x86_64.zip` | Windows without the installer: unzip it and run `install.ps1` |
 | `SHA256SUMS` | The SHA-256 of each file: `sha256sum -c SHA256SUMS` (on a Mac, `shasum -a 256 -c SHA256SUMS`; on Windows, compare with `Get-FileHash <file>` in PowerShell) |
 
 How each download is signed and how to check it: see [Privacy, signing and notices](#privacy-signing-and-notices).
@@ -228,7 +228,7 @@ What you do in the app, and where:
 | --- | --- |
 | Let a new session on the bridge | **Agents** tab: press **Approve** on its row and type the code it shows in its chat. |
 | Turn a session away | **Agents** tab: **Reject** on a waiting session. |
-| Cut an agent off right away | **Agents** tab: **Kick**. Its unread mail is marked undelivered, and it must restart to join again. |
+| Cut an agent off right away | **Agents** tab: **Kick**. Its unread mail is marked undelivered and it waits again with a new code: it comes back with a join seed code or your approval. To keep it out, **Reject** it while it waits. |
 | Give cloud projects the join seed | **Claude** tab, Join card: **Copy seed** (it copies the `MCP_BRIDGE_REJOIN_SEED=...` line without showing it). |
 | Give one agent a join code | **Claude** tab, Join card: **Copy join code** (it works for about 2 minutes). |
 | Connect your Codex app chat | **Codex** tab: paste the **Codex session ID** and turn **Connect Codex** on. You type no code. |
@@ -340,13 +340,13 @@ else or when you cannot use `sudo`).
 **The `.deb`** (installs `/usr/bin/mcp-bridge`, the aiBridge menu entry and the icon):
 
 ```bash
-cd ~/Downloads; sudo apt install ./aibridge_0.3.22.beta_amd64.deb
+cd ~/Downloads; sudo apt install ./aibridge_0.3.24.beta_amd64.deb
 ```
 
 **The tarball** (no `sudo`; installs under `~/.local`):
 
 ```bash
-cd ~/Downloads; tar -xzf aibridge-0.3.22-beta-linux-x86_64.tar.gz; ./aibridge-0.3.22-beta-linux-x86_64/install.sh
+cd ~/Downloads; tar -xzf aibridge-0.3.24-beta-linux-x86_64.tar.gz; ./aibridge-0.3.24-beta-linux-x86_64/install.sh
 ```
 
 `install.sh` copies `bin/mcp-bridge`, the menu entry and the icon under `~/.local` (or under the
@@ -481,14 +481,14 @@ from the menu again; then do the seed steps above.
 
 ### 1. Install
 
-Open `aiBridge-Setup-0.3.22-beta-win-x64.msi`, accept the license and press **Install**; leave
+Open `aiBridge-Setup-0.3.24-beta-win-x64.msi`, accept the license and press **Install**; leave
 **Run after install?** ticked to open the app at the end. Setup installs for your account only,
 into `%LOCALAPPDATA%\Programs\aiBridge`, with no admin prompt; it adds **aiBridge** to the Start
 menu and the folder to your user `PATH`. A later setup upgrades it in place (it closes a running
 aiBridge first), and **Settings > Apps** removes it, together with Start at login. Your bridge
 home (`%USERPROFILE%\.mcp-bridge`) is never touched.
 
-Without the installer: unzip `aibridge-0.3.22-beta-windows-x86_64.zip`, then in PowerShell, in
+Without the installer: unzip `aibridge-0.3.24-beta-windows-x86_64.zip`, then in PowerShell, in
 the unzipped folder:
 
 ```powershell
@@ -2710,7 +2710,8 @@ itself, starts at login, and shows a window where you approve waiting sessions w
   (the bridge's own agents, relay seats) shows "Approved"; for the bridge's own agents the program
   is the full path of the CLI they run, and a relay seat shows "remote (webhook)". Press Approve, type the code the session
   shows in its chat. Reject, and Kick (it takes the approval back: the agent is cut off at once, its unread mail is
-  marked undelivered, and it must restart to join again), work as in `mcp-bridge enroll`. The code
+  marked undelivered, and it waits again with a new code, so it comes back with a join seed code or your
+  approval; Reject it then to keep it out), work as in `mcp-bridge enroll`. The code
   field is masked and cleared as soon as it is sent.
 - **Claude tab** (was Sessions): the **Join** card has the join seed (Copy join code, Copy
   seed); a **Command-line agents** card appears only when the bridge runs a Claude one (Codex and
