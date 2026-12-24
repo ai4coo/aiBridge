@@ -8,7 +8,7 @@ The `egui` crates bundle some fonts (`epaint_default_fonts`). Those fonts are un
 
 `webpki-roots` carries Mozilla's list of trusted root certificates (used only for the HTTPS webhook doorbell) under the Community Data License Agreement, Permissive 2.0.
 
-408 crates in the macOS (Apple Silicon), Linux (x86_64) and Windows (x86_64) builds, from `Cargo.lock` of aiBridge 0.2.20-beta.
+408 crates in the macOS (Apple Silicon), Linux (x86_64) and Windows (x86_64) builds, from `Cargo.lock` of aiBridge 0.2.20-beta, plus crates added since (0.3.27-beta: `qrcodegen` for the phone pairing QR code; `ring` and `toml`, already listed, are now also used directly for the phone alerts and `phone.toml`).
 
 | Crate | Version | License | Source |
 |---|---|---|---|
@@ -257,6 +257,7 @@ The `egui` crates bundle some fonts (`epaint_default_fonts`). Those fonts are un
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 | https://github.com/dtolnay/proc-macro2 |
 | profiling | 1.0.18 | MIT OR Apache-2.0 | https://github.com/aclysma/profiling |
 | pxfm | 0.1.30 | BSD-3-Clause OR Apache-2.0 | https://github.com/awxkee/pxfm |
+| qrcodegen | 1.8.0 | MIT | https://github.com/nayuki/QR-Code-generator |
 | quick-error | 2.0.1 | MIT/Apache-2.0 | http://github.com/tailhook/quick-error |
 | quick-xml | 0.30.0 | MIT | https://github.com/tafia/quick-xml |
 | quick-xml | 0.41.0 | MIT | https://github.com/tafia/quick-xml |

@@ -7,28 +7,23 @@ you or your computer to the author or to anyone else.**
 ## What it connects to
 
 - **A private socket on your computer.** The bridge's daemon listens only on a unix socket in a folder only you can
-  open (`~/.mcp-bridge`, mode 0700; the socket is 0600). It has no network listener.
+  open (`~/.mcp-bridge`, mode 0700; the socket is 0600).
 - **Loopback only, if you turn it on.** `mcp-bridge http` listens on 127.0.0.1 or ::1 only and needs an access token on
   every request.
 - **Claude Code sessions on your computer, if you opt in to push.** The bridge writes a short doorbell line (never
   message content) to that session's local socket.
 - **The webhook you save, if you set up the mail relay.** Only then, and only to the address you saved, it sends a
   count-only doorbell over HTTPS: the number of waiting messages, never their content, names or ids.
-- **Your Gitea server, when an agent uses the Gitea tools.** Only when an approved agent calls one of the built-in
-  Gitea tools, the daemon calls the Gitea REST API at the address in `MCP_BRIDGE_GITEA_HOST`, with the Gitea tokens you
-  saved in your system keyring (service `gitea`). The request is the one the agent asked for.
-- **AI command-line tools you switch on.** Each tool in `cli-agents.json` is off until you turn it on. When one is on
-  and a message reaches it, the bridge updates that tool's repository clones from your Gitea server and runs the tool
-  on your computer with the request; what the tool sends to its own provider is set by that tool.
-- **AI apps you connect.** When you turn on the trusted Codex chat (Codex desktop app), the Gemini conversation
-  (Antigravity, `agy`) or Grok, the bridge passes the messages sent to that agent to the app on your computer; what
-  the app sends to its own provider is set by that app.
-- **A model server you set up.** When you fill in the **Local model** tab, requests for that agent go to the model
-  address you typed (for example a server on your own network), through the Codex CLI.
-- **Links you click.** The Donate link and the project link in Settings, About open in your browser; the bridge itself
-  sends nothing to them.
 
-Nothing else. The bridge makes no other network connections.
+- **Phone alerts, if you set them up.** The bridge sends each alert to Apple's push service with the sender and text
+  encrypted for your phone; Apple sees the phone's push token, the message id and "New message". Replies from the phone
+  and the status page go, encrypted, through the reply relay whose address you type in Settings. While the pairing QR
+  code is on screen, the bridge listens on your home network address for your phone.
+- **Your Gitea server, if you type its address in Settings.** The Gitea tools and the reviewers call that server only.
+- **A model on your network, if you type its address.** The local model's mail goes to that server.
+
+Nothing else. The AI command-line tools the bridge can run for you (Codex, Gemini, Grok) make their own connections to
+their providers.
 
 ## What it stores on your computer
 
@@ -39,13 +34,7 @@ you (mode 0600):
   `MCP_BRIDGE_RETENTION_DAYS`);
 - logs (agent names and ids, message ids and sizes, times; never message bodies), rolled over and deleted after 7 days;
 - the approval state (`enrollment.json`), the HTTP access token, and, if you use the mail relay, its settings, the
-  webhook address and its authorization value, and a metadata-only event log;
-- the AI command-line tools list (`cli-agents.json`) and, for each tool you switch on, its repository clones and
-  request folders under `cli-agents/<name>`.
-
-Gitea tokens stay in your system keyring and in the daemon's memory, never in a file. Files that a Gitea tool
-downloads (job logs, Actions artifacts, non-image attachments) are saved under `~/.gitea-mcp/` or at the path the
-agent gives.
+  webhook address and its authorization value, and a metadata-only event log.
 
 The join seed is kept in the bridge's memory only, never on disk. When you press **Copy** for the seed, it is put on
 your clipboard and removed from it after 30 seconds. On a Mac, the app adds itself as a login item if you leave
